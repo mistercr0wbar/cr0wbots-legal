@@ -61,6 +61,13 @@ BARNEY may process and store:
   bulk-job progress, action reasons and the users who initiated actions; and
 - service tiers, capacity grants and related administrative notes.
 
+For self-service roles, BARNEY records a member’s choices and any timed
+grants. A server owner reviewing a protected menu can see the accounts and
+roles in those records. BARNEY stores a fingerprint of the menu and its powers
+or of a restricted archive and its audience to check approval before use.
+Greetings, automatic reactions and automatic threads store the authorizing
+Discord account ID so BARNEY can check that person’s current permissions.
+
 When a server enables membership logging, BARNEY keeps its latest complete
 member list for each of the past seven UTC dates. Each entry includes the
 Discord account ID, username and server join time. Downloading a historical

@@ -5,6 +5,8 @@
 - Updated BARNEY's verification-room retention, membership roster, log delivery
   and operator settings history disclosures. Documented how BARNEY dates a
   verification deadline when it cannot confirm the upload history after downtime.
+- Described protected role menu reviews, private archive approval and the
+  authorizing account recorded for guild automations.
 
 ## 13 November 2026
 
