@@ -188,7 +188,11 @@ message is removed.
 Servers may accept documents in a private verification ticket for their staff
 to review. The room's cleanup timer starts when staff claim it or a member
 uploads an attachment. The server chooses a period of 1 to 168 hours. The
-default is 24 hours. The timer schedules removal of the channel in Discord.
+default is 24 hours. After downtime, BARNEY checks the room, its threads and
+linked voice chat for missed uploads without downloading files. If it cannot
+establish the timing from the available history, it counts from when the room
+opened. This can bring the deadline forward. The timer schedules removal of
+the channel in Discord.
 An outage or missing channel permissions can delay removal, during which
 people with access to the room may still see its contents. Contact server
 staff if material you submitted is still visible after the stated period.
@@ -294,7 +298,7 @@ policies.
 | Personal backups | Until their owning user deletes them. |
 | Snapshot transfer codes | Up to 24 hours or earlier revocation. |
 | Ticket records | After ticket closure until the guild's data is deleted on request. |
-| Verification ticket channel | Scheduled for removal 1 to 168 hours after a claim or upload, according to the server's setting. The default is 24 hours. Actual removal depends on the bot and Discord being available and on channel permissions. |
+| Verification ticket channel | Scheduled for removal 1 to 168 hours after a claim or upload, according to the server's setting. The default is 24 hours. If the upload history is uncertain after downtime, the period counts from when the room opened. Actual removal depends on the bot and Discord being available and on channel permissions. |
 | Membership rosters | Latest complete list for each of seven UTC dates. Disabling membership logging removes the rosters on the next recovery pass. |
 | Log delivery receipts | Delivered receipts expire seven days after recording. Undelivered receipts remain available for retry until they are delivered or discarded under the server's settings. Receipt and roster data can also remain in rotated database backups. |
 | Operator settings history | Latest 250 changes. |

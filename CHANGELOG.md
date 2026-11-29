@@ -3,7 +3,8 @@
 ## 29 November 2026
 
 - Updated BARNEY's verification-room retention, membership roster, log delivery
-  and operator settings history disclosures.
+  and operator settings history disclosures. Documented how BARNEY dates a
+  verification deadline when it cannot confirm the upload history after downtime.
 
 ## 13 November 2026
 
