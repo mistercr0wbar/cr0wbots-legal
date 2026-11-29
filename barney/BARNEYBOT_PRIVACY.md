@@ -2,7 +2,7 @@
 
 **Effective date:** 1 September 2026
 
-**Last updated:** 13 November 2026
+**Last updated:** 29 November 2026
 
 **Operator and privacy contact:** Derek MacIsaac, Nova Scotia, Canada
 
@@ -60,6 +60,21 @@ BARNEY may process and store:
 - moderation and recovery state such as channel locks, lockdown snapshots,
   bulk-job progress, action reasons and the users who initiated actions; and
 - service tiers, capacity grants and related administrative notes.
+
+When a server enables membership logging, BARNEY keeps its latest complete
+member list for each of the past seven UTC dates. Each entry includes the
+Discord account ID, username and server join time. Downloading a historical
+list requires Audit access and permission to read the configured membership log.
+Disabling membership logging removes these lists on the next recovery pass.
+
+To retry log delivery, BARNEY stores the server, destination, event type,
+timestamp and available account, source and object references. These delivery
+receipts omit message bodies and attachments. Operator settings history keeps
+the latest 250 changes, including the operator ID, target, time, source and a
+short before-and-after value. Only BARNEY operators can read that history.
+A server can choose a System messages channel for operational alerts. The
+alerts describe the condition staff should check and omit verification
+evidence and the identities of the people involved.
 
 When staff upload a welcome or farewell background, BARNEY stores a resized
 copy. It fetches the member's avatar to render a card and keeps the posted
@@ -163,12 +178,20 @@ to keep a transcript.
 When a server uses BARNEY to organize human age verification, BARNEY stores
 the **decision**, not the submitted evidence: the guild and member IDs, the
 staff member who approved the decision, the route used, the minimum age
-threshold, an optional staff note and the timestamp. BARNEY has no database
+threshold, an optional staff note, the timestamp and the member's display name when available. BARNEY has no database
 field for an identification image, attachment, URL, filename or document hash
 and does not intentionally download or copy verification evidence. Any
 material a member shows in Discord is nevertheless processed by Discord and
 visible to the human server staff involved until the Discord channel or
 message is removed.
+
+Servers may accept documents in a private verification ticket for their staff
+to review. The room's cleanup timer starts when staff claim it or a member
+uploads an attachment. The server chooses a period of 1 to 168 hours. The
+default is 24 hours. The timer schedules removal of the channel in Discord.
+An outage or missing channel permissions can delay removal, during which
+people with access to the room may still see its contents. Contact server
+staff if material you submitted is still visible after the stated period.
 
 ### 3.5 Server clones and personal backups
 
@@ -271,7 +294,10 @@ policies.
 | Personal backups | Until their owning user deletes them. |
 | Snapshot transfer codes | Up to 24 hours or earlier revocation. |
 | Ticket records | After ticket closure until the guild's data is deleted on request. |
-| Verification ticket channel | Deleted on BARNEY's configured clock, no later than 24 hours by default and possibly sooner if configured by the guild. |
+| Verification ticket channel | Scheduled for removal 1 to 168 hours after a claim or upload, according to the server's setting. The default is 24 hours. Actual removal depends on the bot and Discord being available and on channel permissions. |
+| Membership rosters | Latest complete list for each of seven UTC dates. Disabling membership logging removes the rosters on the next recovery pass. |
+| Log delivery receipts | Delivered receipts expire seven days after recording. Undelivered receipts remain available for retry until they are delivered or discarded under the server's settings. Receipt and roster data can also remain in rotated database backups. |
+| Operator settings history | Latest 250 changes. |
 | Verification decision | Until the member or guild requests removal. It may remain so a returning member can regain the verified role. |
 | Last.fm account summary | Read on demand while sharing is enabled in BARCHORD. |
 | Voice-note opt-out | Kept while transcription of your notes is switched off, or until a valid deletion request is completed. |

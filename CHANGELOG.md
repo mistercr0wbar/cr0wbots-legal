@@ -1,5 +1,10 @@
 # Policy change history
 
+## 29 November 2026
+
+- Updated BARNEY's verification-room retention, membership roster, log delivery
+  and operator settings history disclosures.
+
 ## 13 November 2026
 
 - Documented BARCHORD’s Last.fm account ownership and optional sharing with BARNEY.
